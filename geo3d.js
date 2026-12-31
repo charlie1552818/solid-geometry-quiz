@@ -207,9 +207,9 @@
       var rx = rel[0] * cy + rel[1] * sy;
       var ry = -rel[0] * sy + rel[1] * cy;
       var rz = rel[2];
-      // Pitch: elevate Z upward, depth into screen along +ry
-      var syScreen = rz * cp - ry * sp;
-      var depth = ry * cp + rz * sp; // larger depth means farther from camera
+      // Pitch > 0 views from above: farther (+ry) projects higher on screen, closer (-ry) projects lower
+      var syScreen = rz * cp + ry * sp;
+      var depth = ry * cp - rz * sp; // larger depth means farther from camera
       var persp = 1 / (1 + depth * 0.045);
       return {
         x: w * 0.5 + rx * scale * persp,
@@ -685,8 +685,8 @@
     }
 
     return {
-      center: [1.2, 1.75, 2.0],
-      scale: 0.37,
+      center: [1.1, 1.5, 1.75],
+      scale: 0.35,
       points: points,
       faces: faces,
       edges: edges,
@@ -789,8 +789,8 @@
     }
 
     return {
-      center: [0, 0, 1.5 * (1 - u)],
-      scale: 0.32 - 0.19 * u,
+      center: [0, 0, 1.15 * (1 - u)],
+      scale: 0.29 - 0.16 * u,
       points: points,
       faces: faces,
       edges: edges,

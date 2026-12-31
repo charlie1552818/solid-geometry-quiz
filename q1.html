@@ -228,8 +228,8 @@
     (function () {
       var canvas = document.getElementById("geoCanvas");
       var viewer = new window.SolidGeo.GeoViewer(canvas, window.SolidGeo.scenes.q1, {
-        yaw: 0.62,
-        pitch: 0.36,
+        yaw: 0.26,
+        pitch: 0.56,
         zoom: 1.0,
         param: 1 / 3,
         showAux: true,
@@ -265,7 +265,7 @@
       document.querySelectorAll("[data-view]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var v = btn.getAttribute("data-view");
-          if (v === "std") viewer.setView(0.62, 0.36, 1.0);
+          if (v === "std") viewer.setView(0.26, 0.56, 1.0);
           else if (v === "top") viewer.setView(0.0, 1.38, 1.05);
           else if (v === "side") viewer.setView(1.57, 0.14, 1.05);
         });

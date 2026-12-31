@@ -1,2 +1,6 @@
 .hallmark/
 server.mjs
+*.aux
+*.log
+*.out
+*.tex
