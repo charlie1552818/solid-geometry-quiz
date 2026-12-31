@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>题四：正四棱锥表面积与体积计算，广东依学考参考</title>
+  <meta name="description" content="参考广东依学考数学立体几何单项选择题：正四棱锥表面积与体积计算，附三维侧面平面展开滑块与高线斜高直角三角形图解。">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html">立体几何题册</a>
+      <nav class="qnav" aria-label="题目导航">
+        <a class="qnav__link" href="./index.html">总览</a>
+        <a class="qnav__link" href="./q1.html">题一</a>
+        <a class="qnav__link" href="./q2.html">题二</a>
+        <a class="qnav__link" href="./q3.html">题三</a>
+        <a class="qnav__link" href="./q4.html" aria-current="page">题四</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <article class="sheet">
+      <header class="qhead">
+        <h1 class="qhead__title">题四：正四棱锥的表面积与体积</h1>
+        <dl class="meta-dl">
+          <div class="meta-dl__item">
+            <dt>难度参考</dt>
+            <dd>广东依学考</dd>
+          </div>
+          <div class="meta-dl__item">
+            <dt>题型</dt>
+            <dd>单项选择题 6 分</dd>
+          </div>
+          <div class="meta-dl__item">
+            <dt>核心考点</dt>
+            <dd>正棱锥斜高计算、侧面展开面积与棱锥体积公式</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="workbench">
+        <section class="stage-block" aria-label="三维立体几何图形区">
+          <div class="canvas-frame">
+            <canvas id="geoCanvas" role="img" aria-label="正四棱锥 P-ABCD 三维交互图，支持高亮核心直角三角形 POE 与四个侧面平滑展开为平面展开图"></canvas>
+            <svg class="static-fallback geo-diagram" viewBox="0 0 400 300" role="img" aria-label="正四棱锥 P-ABCD 静态示意图">
+              <line x1="200" y1="55" x2="90" y2="230" stroke="currentColor" stroke-width="2"></line>
+              <line x1="200" y1="55" x2="265" y2="230" stroke="currentColor" stroke-width="2"></line>
+              <line x1="200" y1="55" x2="315" y2="175" stroke="currentColor" stroke-width="2"></line>
+              <line x1="200" y1="55" x2="145" y2="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="90" y1="230" x2="265" y2="230" stroke="currentColor" stroke-width="2"></line>
+              <line x1="265" y1="230" x2="315" y2="175" stroke="currentColor" stroke-width="2"></line>
+              <line x1="90" y1="230" x2="145" y2="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="145" y1="175" x2="315" y2="175" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="200" y1="55" x2="202" y2="202" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <text x="196" y="42" font-size="14" fill="currentColor">P</text>
+              <text x="74" y="242" font-size="14" fill="currentColor">A</text>
+              <text x="272" y="242" font-size="14" fill="currentColor">B</text>
+              <text x="322" y="178" font-size="14" fill="currentColor">C</text>
+              <text x="130" y="172" font-size="14" fill="currentColor">D</text>
+              <text x="196" y="218" font-size="14" fill="currentColor">O</text>
+            </svg>
+          </div>
+          <div class="stage-caption">
+            <span>单指拖动旋转立体图，下方滑块可将四个侧面展开成平面</span>
+            <span>直角三角形 △POE 对应高 4、边心距 3、斜高 5</span>
+          </div>
+
+          <div class="controls-panel">
+            <div class="ctrl-group">
+              <span class="ctrl-label">预设视角与辅助层</span>
+              <div class="ctrl-row">
+                <button class="btn" type="button" data-view="std">标准视角</button>
+                <button class="btn" type="button" data-view="top">俯视展开图</button>
+                <button class="btn" type="button" id="btnTri" aria-pressed="true">高亮直角 △POE</button>
+                <button class="btn" type="button" id="btnLen" aria-pressed="true">棱长数值</button>
+              </div>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <label class="ctrl-label" for="unfoldSlider">侧面展开程度</label>
+                <span class="slider-val" id="unfoldText">0% 立体状态</span>
+              </div>
+              <input class="param-range" id="unfoldSlider" type="range" min="0" max="1" step="0.01" value="0">
+              <div class="ctrl-row">
+                <button class="btn" type="button" id="btnFold">合拢为棱锥</button>
+                <button class="btn" type="button" id="btnUnfold">完全平面展开</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="problem-col" aria-label="题干与选项">
+          <div>
+            <h2 class="section-heading">题目与选项</h2>
+            <div class="stem">
+              <p>
+                如图，在正四棱锥 <span class="m"><var>P</var>-<var>ABCD</var></span> 中，底面 <span class="m"><var>ABCD</var></span> 是边长为 <span class="m">6</span> 的正方形，顶点 <span class="m"><var>P</var></span> 在底面 <span class="m"><var>ABCD</var></span> 内的射影为正方形的中心 <span class="m"><var>O</var></span>，高 <span class="m"><var>PO</var> = 4</span>。该正四棱锥的表面积与体积分别为：
+              </p>
+            </div>
+
+            <div class="choice-list" role="radiogroup" aria-label="单选作答区">
+              <label class="choice-item" data-opt="A">
+                <input type="radio" name="q4opt" value="A">
+                <span class="choice-item__key">A.</span>
+                <span class="choice-item__text">表面积为 <span class="m">96</span>，体积为 <span class="m">48</span></span>
+              </label>
+              <label class="choice-item" data-opt="B">
+                <input type="radio" name="q4opt" value="B">
+                <span class="choice-item__key">B.</span>
+                <span class="choice-item__text">表面积为 <span class="m">96</span>，体积为 <span class="m">144</span></span>
+              </label>
+              <label class="choice-item" data-opt="C">
+                <input type="radio" name="q4opt" value="C">
+                <span class="choice-item__key">C.</span>
+                <span class="choice-item__text">表面积为 <span class="m">60</span>，体积为 <span class="m">48</span></span>
+              </label>
+              <label class="choice-item" data-opt="D">
+                <input type="radio" name="q4opt" value="D">
+                <span class="choice-item__key">D.</span>
+                <span class="choice-item__text">表面积为 <span class="m">84</span>，体积为 <span class="m">48</span></span>
+              </label>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn btn--primary" type="button" id="btnCheckQ4">核对答案</button>
+              <button class="btn" type="button" id="btnResetQ4">重新作答</button>
+            </div>
+            <p class="quiz-feedback" id="q4Feedback" aria-live="polite">选中一个选项后点击核对答案。</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="solution-section" aria-label="详细解析">
+        <div class="solution-toolbar">
+          <h2>分步解析与易错辨析</h2>
+          <button class="btn" type="button" id="toggleAllSteps">展开全部解析</button>
+        </div>
+
+        <div class="step-list" id="stepList">
+          <details class="step-item">
+            <summary>
+              <span>第一步：计算底面积与正四棱锥体积</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>底面 <span class="m"><var>ABCD</var></span> 是边长为 <span class="m">6</span> 的正方形，故底面积 <span class="m"><var>S</var><sub>底</sub> = 6 × 6 = 36</span>。</p>
+              <p>已知正四棱锥的高为 <span class="m"><var>PO</var> = 4</span>，代入棱锥体积公式可得：</p>
+              <div class="formula-line">
+                V = (1/3) × S底 × PO = (1/3) × 36 × 4 = 48
+              </div>
+              <p>注意计算棱锥体积时须乘以系数 <span class="m"><span class="frac"><span class="frac__n">1</span><span class="frac__d">3</span></span></span>，若直接计算 <span class="m">36 × 4 = 144</span> 则会误选选项 B。</p>
+            </div>
+          </details>
+
+          <details class="step-item">
+            <summary>
+              <span>第二步：在直角三角形 △POE 中求出侧面斜高 PE</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>取底边 <span class="m"><var>BC</var></span> 的中点 <span class="m"><var>E</var></span>，连结 <span class="m"><var>OE</var></span> 与 <span class="m"><var>PE</var></span>。因为点 <span class="m"><var>O</var></span> 是正方形中心，所以 <span class="m"><var>OE</var> ⊥ <var>BC</var></span> 且 <span class="m"><var>OE</var> = <span class="frac"><span class="frac__n">1</span><span class="frac__d">2</span></span><var>AB</var> = 3</span>。</p>
+              <p>又因 <span class="m"><var>PO</var> ⊥</span> 平面 <span class="m"><var>ABCD</var></span>，可得 <span class="m"><var>PO</var> ⊥ <var>OE</var></span> 且 <span class="m"><var>PE</var> ⊥ <var>BC</var></span>，线段 <span class="m"><var>PE</var></span> 是侧面等腰三角形 <span class="m">△<var>PBC</var></span> 的高即斜高。</p>
+              <div class="formula-line">
+                在直角三角形 △POE 中，PE = √(PO² + OE²) = √(4² + 3²) = 5
+              </div>
+              <p>若把棱锥的高 <span class="m">4</span> 直接当作侧面三角形的高，会算出错误结果 <span class="m">84</span>，对应干扰项 D。</p>
+            </div>
+          </details>
+
+          <details class="step-item">
+            <summary>
+              <span>第三步：汇总底面积与四个全等侧面面积</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>每个侧面三角形的底为 <span class="m">6</span>、斜高为 <span class="m">5</span>，单个侧面面积为 <span class="m"><span class="frac"><span class="frac__n">1</span><span class="frac__d">2</span></span> × 6 × 5 = 15</span>，四个侧面总面积 <span class="m"><var>S</var><sub>侧</sub> = 4 × 15 = 60</span>。</p>
+              <div class="formula-line">
+                S表 = S底 + S侧 = 36 + 60 = 96
+              </div>
+              <p>拖动图形下方的展开滑块可以看到展开后的完整平面图形由一个正方形和四个等腰三角形组成。若漏加底面积 <span class="m">36</span> 会误选选项 C。综合两项结果，正确选项为 A。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>题四，广东依学考参考</span>
+    <div class="foot-links">
+      <a href="./q3.html">上一题：题三</a>
+      <a href="./index.html">返回目录</a>
+    </div>
+  </footer>
+
+  <script src="./geo3d.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById("geoCanvas");
+      var viewer = new window.SolidGeo.GeoViewer(canvas, window.SolidGeo.scenes.q4, {
+        yaw: 0.56,
+        pitch: 0.42,
+        zoom: 1.0,
+        param: 0,
+        showTri: true,
+        showLen: true
+      });
+
+      var slider = document.getElementById("unfoldSlider");
+      var unfoldText = document.getElementById("unfoldText");
+
+      function syncUnfold(u) {
+        var val = Math.max(0, Math.min(1, u));
+        slider.value = val.toFixed(2);
+        var pct = Math.round(val * 100);
+        if (pct === 0) unfoldText.textContent = "0% 立体状态";
+        else if (pct === 100) unfoldText.textContent = "100% 平面展开图";
+        else unfoldText.textContent = pct + "% 展开过程";
+        viewer.update({ param: val });
+      }
+
+      slider.addEventListener("input", function () { syncUnfold(parseFloat(slider.value)); });
+      document.getElementById("btnFold").addEventListener("click", function () {
+        syncUnfold(0);
+        viewer.setView(0.56, 0.42, 1.0);
+      });
+      document.getElementById("btnUnfold").addEventListener("click", function () {
+        syncUnfold(1);
+        viewer.setView(0.0, 1.25, 1.05);
+      });
+
+      document.querySelectorAll("[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-view");
+          if (v === "std") viewer.setView(0.56, 0.42, 1.0);
+          else if (v === "top") viewer.setView(0.0, 1.38, 1.05);
+        });
+      });
+
+      function wireToggle(id, prop) {
+        var el = document.getElementById(id);
+        el.addEventListener("click", function () {
+          var next = el.getAttribute("aria-pressed") !== "true";
+          el.setAttribute("aria-pressed", String(next));
+          var patch = {};
+          patch[prop] = next;
+          viewer.update(patch);
+        });
+      }
+      wireToggle("btnTri", "showTri");
+      wireToggle("btnLen", "showLen");
+
+      var feedback = document.getElementById("q4Feedback");
+      var items = Array.from(document.querySelectorAll(".choice-item"));
+
+      document.getElementById("btnCheckQ4").addEventListener("click", function () {
+        var checkedInput = document.querySelector("input[name='q4opt']:checked");
+        if (!checkedInput) {
+          feedback.className = "quiz-feedback";
+          feedback.textContent = "请选中一个选项后再核对结果。";
+          return;
+        }
+        var val = checkedInput.value;
+        items.forEach(function (lb) {
+          var opt = lb.getAttribute("data-opt");
+          lb.classList.remove("is-correct", "is-wrong");
+          if (opt === "A") lb.classList.add("is-correct");
+          else if (opt === val) lb.classList.add("is-wrong");
+        });
+
+        if (val === "A") {
+          feedback.className = "quiz-feedback is-ok";
+          feedback.textContent = "回答正确，选 A。底面积 36 加上侧面积 60 得表面积 96，体积为 48。";
+        } else if (val === "B") {
+          feedback.className = "quiz-feedback is-err";
+          feedback.textContent = "表面积正确，体积漏乘了棱锥系数 1/3，正确答案为 A。";
+        } else if (val === "C") {
+          feedback.className = "quiz-feedback is-err";
+          feedback.textContent = "60 只是四个侧面的侧面积，表面积须加上底面积 36 得 96，正确答案为 A。";
+        } else {
+          feedback.className = "quiz-feedback is-err";
+          feedback.textContent = "侧面三角形的高为斜高 PE = 5，棱锥高 PO = 4 对应竖直高度，正确答案为 A。";
+        }
+      });
+
+      document.getElementById("btnResetQ4").addEventListener("click", function () {
+        items.forEach(function (lb) {
+          lb.querySelector("input").checked = false;
+          lb.classList.remove("is-correct", "is-wrong");
+        });
+        feedback.className = "quiz-feedback";
+        feedback.textContent = "选中一个选项后点击核对答案。";
+      });
+
+      var toggleAll = document.getElementById("toggleAllSteps");
+      var detailsList = Array.from(document.querySelectorAll("#stepList details"));
+      toggleAll.addEventListener("click", function () {
+        var allOpen = detailsList.every(function (d) { return d.open; });
+        detailsList.forEach(function (d) { d.open = !allOpen; });
+        toggleAll.textContent = allOpen ? "展开全部解析" : "收起全部解析";
+      });
+    })();
+  </script>
+</body>
+</html>

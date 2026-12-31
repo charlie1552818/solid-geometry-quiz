@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>题二：正三棱柱动点轨迹与距离最值，2026 广州零模对标</title>
+  <meta name="description" content="对标 2026 广州零模立体几何多选压轴题：正三棱柱侧面动点轨迹、线段最短距离、定值体积与线面角极值，配手机交互三维图解。">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./index.html">立体几何题册</a>
+      <nav class="qnav" aria-label="题目导航">
+        <a class="qnav__link" href="./index.html">总览</a>
+        <a class="qnav__link" href="./q1.html">题一</a>
+        <a class="qnav__link" href="./q2.html" aria-current="page">题二</a>
+        <a class="qnav__link" href="./q3.html">题三</a>
+        <a class="qnav__link" href="./q4.html">题四</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="workspace">
+    <article class="sheet">
+      <header class="qhead">
+        <h1 class="qhead__title">题二：正三棱柱侧面动点轨迹与最值</h1>
+        <dl class="meta-dl">
+          <div class="meta-dl__item">
+            <dt>难度对标</dt>
+            <dd class="is-accent">2026 广州零模</dd>
+          </div>
+          <div class="meta-dl__item">
+            <dt>题型</dt>
+            <dd>多项选择题 6 分</dd>
+          </div>
+          <div class="meta-dl__item">
+            <dt>核心考点</dt>
+            <dd>面面平行构造截线、等腰三角形最值、等体积法、线面角极值</dd>
+          </div>
+        </dl>
+      </header>
+
+      <div class="workbench">
+        <section class="stage-block" aria-label="三维立体几何图形区">
+          <div class="canvas-frame">
+            <canvas id="geoCanvas" role="img" aria-label="正三棱柱 ABC-A1B1C1 三维交互图，展示平面 AB1C、平行截面 DMQN 以及侧面动点 P 的轨迹线段 QN"></canvas>
+            <svg class="static-fallback geo-diagram" viewBox="0 0 400 300" role="img" aria-label="正三棱柱 ABC-A1B1C1 静态示意图">
+              <line x1="110" y1="80" x2="290" y2="80" stroke="currentColor" stroke-width="2"></line>
+              <line x1="110" y1="80" x2="200" y2="48" stroke="currentColor" stroke-width="2"></line>
+              <line x1="290" y1="80" x2="200" y2="48" stroke="currentColor" stroke-width="2"></line>
+              <line x1="110" y1="80" x2="110" y2="235" stroke="currentColor" stroke-width="2"></line>
+              <line x1="290" y1="80" x2="290" y2="235" stroke="currentColor" stroke-width="2"></line>
+              <line x1="200" y1="48" x2="200" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="110" y1="235" x2="290" y2="235" stroke="currentColor" stroke-width="2"></line>
+              <line x1="110" y1="235" x2="200" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <line x1="290" y1="235" x2="200" y2="200" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"></line>
+              <text x="92" y="246" font-size="14" fill="currentColor">C</text>
+              <text x="296" y="246" font-size="14" fill="currentColor">B</text>
+              <text x="208" y="198" font-size="14" fill="currentColor">A</text>
+              <text x="90" y="78" font-size="14" fill="currentColor">C1</text>
+              <text x="296" y="78" font-size="14" fill="currentColor">B1</text>
+              <text x="208" y="44" font-size="14" fill="currentColor">A1</text>
+            </svg>
+          </div>
+          <div class="stage-caption">
+            <span>单指拖动旋转，洋红线段 QN 为动点 P 的轨迹</span>
+            <span>滑动下方滑块实时观察 DP 长度与夹角变化</span>
+          </div>
+
+          <div class="controls-panel">
+            <div class="ctrl-group">
+              <span class="ctrl-label">预设视角</span>
+              <div class="ctrl-row">
+                <button class="btn" type="button" data-view="std">标准视角</button>
+                <button class="btn" type="button" data-view="front">正对侧面 BCC1B1</button>
+                <button class="btn" type="button" data-view="top">俯视图</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">图形辅助层</span>
+              <div class="ctrl-row">
+                <button class="btn" type="button" id="btnTarget" aria-pressed="true">平面 AB1C</button>
+                <button class="btn" type="button" id="btnParallel" aria-pressed="true">平行截面 DMQN</button>
+                <button class="btn" type="button" id="btnIso" aria-pressed="true">等腰 △DQN</button>
+              </div>
+            </div>
+
+            <div class="slider-box">
+              <div class="slider-head">
+                <label class="ctrl-label" for="pSlider">沿轨迹线段 QN 移动动点 P</label>
+                <span class="slider-val" id="pPosText">s = 0.50</span>
+              </div>
+              <input class="param-range" id="pSlider" type="range" min="0" max="1" step="0.01" value="0.50">
+              <div class="ctrl-row">
+                <button class="btn" type="button" id="btnPMin">移至最短点中点</button>
+                <button class="btn" type="button" id="btnPQ">移至端点 Q</button>
+                <button class="btn" type="button" id="btnPN">移至端点 N</button>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span class="readout-cell__k">线段 DP 实时长度</span>
+                  <span class="readout-cell__v" id="dpLen">1.8708</span>
+                </div>
+                <div class="readout-cell">
+                  <span class="readout-cell__k">DP 与底面所成角</span>
+                  <span class="readout-cell__v" id="dpAng">15.5°</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="problem-col" aria-label="题干与选项">
+          <div>
+            <h2 class="section-heading">题目与选项</h2>
+            <div class="stem">
+              <p>
+                如图，在正三棱柱 <span class="m"><var>ABC</var>&minus;<var>A</var><sub>1</sub><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span> 中，<span class="m"><var>AB</var> = <var>AA</var><sub>1</sub> = 2</span>，点 <span class="m"><var>D</var></span> 为棱 <span class="m"><var>AA</var><sub>1</sub></span> 的中点，点 <span class="m"><var>P</var></span> 为侧面 <span class="m"><var>BCC</var><sub>1</sub><var>B</var><sub>1</sub></span> 内部及边界上的动点，且满足 <span class="m"><var>DP</var> ∥</span> 平面 <span class="m"><var>AB</var><sub>1</sub><var>C</var></span>。下列结论正确的有：
+              </p>
+            </div>
+
+            <div class="choice-list" role="group" aria-label="多选作答区">
+              <label class="choice-item" data-opt="A">
+                <input type="checkbox" name="q2opt" value="A">
+                <span class="choice-item__key">A.</span>
+                <span class="choice-item__text">点 <span class="m"><var>P</var></span> 的运动轨迹是一条长度为 <span class="m"><span class="rad">√<span class="rad__bar">2</span></span></span> 的线段</span>
+              </label>
+              <label class="choice-item" data-opt="B">
+                <input type="checkbox" name="q2opt" value="B">
+                <span class="choice-item__key">B.</span>
+                <span class="choice-item__text">线段 <span class="m"><var>DP</var></span> 长度的最小值为 <span class="m"><span class="frac"><span class="frac__n"><span class="rad">√<span class="rad__bar">14</span></span></span><span class="frac__d">2</span></span></span></span>
+              </label>
+              <label class="choice-item" data-opt="C">
+                <input type="checkbox" name="q2opt" value="C">
+                <span class="choice-item__key">C.</span>
+                <span class="choice-item__text">三棱锥 <span class="m"><var>P</var>-<var>AB</var><sub>1</sub><var>C</var></span> 的体积为定值 <span class="m"><span class="frac"><span class="frac__n"><span class="rad">√<span class="rad__bar">3</span></span></span><span class="frac__d">3</span></span></span></span>
+              </label>
+              <label class="choice-item" data-opt="D">
+                <input type="checkbox" name="q2opt" value="D">
+                <span class="choice-item__key">D.</span>
+                <span class="choice-item__text">直线 <span class="m"><var>DP</var></span> 与底面 <span class="m"><var>ABC</var></span> 所成角的最大值为 <span class="m">45°</span></span>
+              </label>
+            </div>
+
+            <div class="quiz-actions">
+              <button class="btn btn--primary" type="button" id="btnCheckQ2">核对答案</button>
+              <button class="btn" type="button" id="btnResetQ2">重新作答</button>
+            </div>
+            <p class="quiz-feedback" id="q2Feedback" aria-live="polite">勾选全部认为正确的选项后点击核对答案。</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="solution-section" aria-label="逐项解析">
+        <div class="solution-toolbar">
+          <h2>逐项解析</h2>
+          <button class="btn" type="button" id="toggleAllSteps">展开全部解析</button>
+        </div>
+
+        <div class="step-list" id="stepList">
+          <details class="step-item">
+            <summary>
+              <span>选项 A 解析：构造平行平面确定轨迹线段 QN</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>分别取棱 <span class="m"><var>A</var><sub>1</sub><var>B</var><sub>1</sub></span>、<span class="m"><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span>、<span class="m"><var>CC</var><sub>1</sub></span> 的中点 <span class="m"><var>M</var></span>、<span class="m"><var>Q</var></span>、<span class="m"><var>N</var></span>。</p>
+              <p>在 <span class="m">△<var>A</var><sub>1</sub><var>AB</var><sub>1</sub></span> 中，<span class="m"><var>D</var></span>、<span class="m"><var>M</var></span> 分别为 <span class="m"><var>AA</var><sub>1</sub></span>、<span class="m"><var>A</var><sub>1</sub><var>B</var><sub>1</sub></span> 的中点，由此可得 <span class="m"><var>DM</var> ∥ <var>AB</var><sub>1</sub></span>。在矩形 <span class="m"><var>ACC</var><sub>1</sub><var>A</var><sub>1</sub></span> 中，<span class="m"><var>D</var></span>、<span class="m"><var>N</var></span> 分别为 <span class="m"><var>AA</var><sub>1</sub></span>、<span class="m"><var>CC</var><sub>1</sub></span> 的中点，可得 <span class="m"><var>DN</var> ∥ <var>AC</var></span>。</p>
+              <p>在 <span class="m">△<var>A</var><sub>1</sub><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span> 中，<span class="m"><var>MQ</var> ∥ <var>A</var><sub>1</sub><var>C</var><sub>1</sub> ∥ <var>AC</var> ∥ <var>DN</var></span>，因此 <span class="m"><var>D</var></span>、<span class="m"><var>M</var></span>、<span class="m"><var>Q</var></span>、<span class="m"><var>N</var></span> 四点共面，并且平面 <span class="m"><var>DMQN</var> ∥</span> 平面 <span class="m"><var>AB</var><sub>1</sub><var>C</var></span>。</p>
+              <p>平面 <span class="m"><var>DMQN</var></span> 与侧面 <span class="m"><var>BCC</var><sub>1</sub><var>B</var><sub>1</sub></span> 的交线为线段 <span class="m"><var>QN</var></span>。在直角三角形 <span class="m">△<var>QC</var><sub>1</sub><var>N</var></span> 中，<span class="m"><var>QC</var><sub>1</sub> = <var>NC</var><sub>1</sub> = 1</span>，故 <span class="m"><var>QN</var> = <span class="rad">√<span class="rad__bar">2</span></span></span>。因此选项 A 正确。</p>
+            </div>
+          </details>
+
+          <details class="step-item">
+            <summary>
+              <span>选项 B 解析：利用等腰三角形 △DQN 求 DP 最短距离</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>连接 <span class="m"><var>DQ</var></span> 与 <span class="m"><var>DN</var></span>。在正三角形 <span class="m">△<var>A</var><sub>1</sub><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span> 中，<span class="m"><var>Q</var></span> 为 <span class="m"><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span> 中点，所以 <span class="m"><var>A</var><sub>1</sub><var>Q</var> = <span class="rad">√<span class="rad__bar">3</span></span></span>。由 <span class="m"><var>AA</var><sub>1</sub> ⊥</span> 平面 <span class="m"><var>A</var><sub>1</sub><var>B</var><sub>1</sub><var>C</var><sub>1</sub></span> 得直角三角形 <span class="m">△<var>DA</var><sub>1</sub><var>Q</var></span>，从而 <span class="m"><var>DQ</var> = <span class="rad">√<span class="rad__bar">1<sup>2</sup> + 3</span></span> = 2</span>。</p>
+              <p>又因 <span class="m"><var>DN</var> = <var>AC</var> = 2</span>，所以 <span class="m">△<var>DQN</var></span> 是腰长为 <span class="m">2</span>、底边 <span class="m"><var>QN</var> = <span class="rad">√<span class="rad__bar">2</span></span></span> 的等腰三角形。</p>
+              <div class="formula-line">
+                DP 最小值 = √(DQ² - (QN / 2)²) = √(4 - 1/2) = √14 / 2
+              </div>
+              <p>当点 <span class="m"><var>P</var></span> 位于线段 <span class="m"><var>QN</var></span> 的中点时取到最小值 <span class="m"><span class="frac"><span class="frac__n"><span class="rad">√<span class="rad__bar">14</span></span></span><span class="frac__d">2</span></span></span>，因此选项 B 正确。</p>
+            </div>
+          </details>
+
+          <details class="step-item">
+            <summary>
+              <span>选项 C 解析：平行转移顶点求定值体积</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>因为 <span class="m"><var>DP</var> ∥</span> 平面 <span class="m"><var>AB</var><sub>1</sub><var>C</var></span>，动点 <span class="m"><var>P</var></span> 到平面 <span class="m"><var>AB</var><sub>1</sub><var>C</var></span> 的距离恒等于点 <span class="m"><var>D</var></span> 到平面 <span class="m"><var>AB</var><sub>1</sub><var>C</var></span> 的距离。</p>
+              <p>利用等体积转化，点 <span class="m"><var>D</var></span> 是 <span class="m"><var>AA</var><sub>1</sub></span> 的中点，点 <span class="m"><var>B</var><sub>1</sub></span> 到侧面 <span class="m"><var>ACC</var><sub>1</sub><var>A</var><sub>1</sub></span> 的距离等于正三角形的高 <span class="m"><span class="rad">√<span class="rad__bar">3</span></span></span>：</p>
+              <div class="formula-line">
+                V(P-AB₁C) = V(D-AB₁C) = V(B₁-ADC) = (1/3) × (1/2 × 1 × 2) × √3 = √3 / 3
+              </div>
+              <p>体积与动点 <span class="m"><var>P</var></span> 的位置无关且恒等于 <span class="m"><span class="frac"><span class="frac__n"><span class="rad">√<span class="rad__bar">3</span></span></span><span class="frac__d">3</span></span></span>，因此选项 C 正确。</p>
+            </div>
+          </details>
+
+          <details class="step-item">
+            <summary>
+              <span>选项 D 解析：验证 DP 与底面所成角的最大值为 30°</span>
+              <span class="step-toggle">查看推导</span>
+            </summary>
+            <div class="step-body">
+              <p>设 <span class="m"><span class="vec">QP</span> = <var>s</var><span class="vec">QN</span></span>，其中 <span class="m"><var>s</var> ∈ [0, 1]</span>。点 <span class="m"><var>D</var></span> 的高度为 <span class="m">1</span>，点 <span class="m"><var>P</var></span> 的高度为 <span class="m">2 - <var>s</var></span>，故竖直高度差为 <span class="m">1 - <var>s</var></span>，同时线段长度满足 <span class="m"><var>DP</var><sup>2</sup> = 2<var>s</var><sup>2</sup> - 2<var>s</var> + 4</span>。</p>
+              <div class="formula-line">
+                sin α = (1 - s) / √(2s² - 2s + 4)
+              </div>
+              <p>对区间 <span class="m"><var>s</var> ∈ [0, 1]</span> 求导可知函数 <span class="m">sin α</span> 随 <span class="m"><var>s</var></span> 增大而单调递减，当 <span class="m"><var>s</var> = 0</span> 即点 <span class="m"><var>P</var></span> 与点 <span class="m"><var>Q</var></span> 重合时取得最大值 <span class="m">sin α = <span class="frac"><span class="frac__n">1</span><span class="frac__d">2</span></span></span>，对应最大角为 <span class="m">30°</span>。</p>
+              <p>该最大角为 <span class="m">30°</span>，与选项 D 给出的 <span class="m">45°</span> 相矛盾，因此选项 D 错误。这道题的正确答案为 A、B、C。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>题二，2026 广州零模对标</span>
+    <div class="foot-links">
+      <a href="./q1.html">上一题：题一</a>
+      <a href="./index.html">返回目录</a>
+      <a href="./q3.html">下一题：题三</a>
+    </div>
+  </footer>
+
+  <script src="./geo3d.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById("geoCanvas");
+      var viewer = new window.SolidGeo.GeoViewer(canvas, window.SolidGeo.scenes.q2, {
+        yaw: 0.45,
+        pitch: 0.34,
+        zoom: 1.0,
+        param: 0.5,
+        showTargetPlane: true,
+        showParallelPlane: true,
+        showIso: true,
+        showLen: true
+      });
+
+      var slider = document.getElementById("pSlider");
+      var posText = document.getElementById("pPosText");
+      var dpLen = document.getElementById("dpLen");
+      var dpAng = document.getElementById("dpAng");
+
+      function syncP(s) {
+        var val = Math.max(0, Math.min(1, s));
+        slider.value = val.toFixed(2);
+        var len = Math.sqrt(2 * val * val - 2 * val + 4);
+        var sinA = Math.abs(1 - val) / len;
+        var deg = Math.asin(Math.min(1, sinA)) * 180 / Math.PI;
+        if (Math.abs(val - 0.5) < 0.015) posText.textContent = "中点 s = 0.50";
+        else if (val < 0.02) posText.textContent = "端点 Q";
+        else if (val > 0.98) posText.textContent = "端点 N";
+        else posText.textContent = "s = " + val.toFixed(2);
+        dpLen.textContent = len.toFixed(4);
+        dpLen.classList.toggle("is-match", Math.abs(val - 0.5) < 0.015);
+        dpAng.textContent = deg.toFixed(1) + "°";
+        dpAng.classList.toggle("is-match", val < 0.02);
+        viewer.update({ param: val });
+      }
+
+      slider.addEventListener("input", function () { syncP(parseFloat(slider.value)); });
+      document.getElementById("btnPMin").addEventListener("click", function () { syncP(0.5); });
+      document.getElementById("btnPQ").addEventListener("click", function () { syncP(0); });
+      document.getElementById("btnPN").addEventListener("click", function () { syncP(1); });
+
+      document.querySelectorAll("[data-view]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-view");
+          if (v === "std") viewer.setView(0.45, 0.34, 1.0);
+          else if (v === "front") viewer.setView(0.0, 0.12, 1.05);
+          else if (v === "top") viewer.setView(0.0, 1.38, 1.05);
+        });
+      });
+
+      function wireToggle(id, prop) {
+        var el = document.getElementById(id);
+        el.addEventListener("click", function () {
+          var next = el.getAttribute("aria-pressed") !== "true";
+          el.setAttribute("aria-pressed", String(next));
+          var patch = {};
+          patch[prop] = next;
+          viewer.update(patch);
+        });
+      }
+      wireToggle("btnTarget", "showTargetPlane");
+      wireToggle("btnParallel", "showParallelPlane");
+      wireToggle("btnIso", "showIso");
+
+      var correctSet = ["A", "B", "C"];
+      var feedback = document.getElementById("q2Feedback");
+      var items = Array.from(document.querySelectorAll(".choice-item"));
+
+      document.getElementById("btnCheckQ2").addEventListener("click", function () {
+        var chosen = items
+          .filter(function (lb) { return lb.querySelector("input").checked; })
+          .map(function (lb) { return lb.getAttribute("data-opt"); });
+
+        if (!chosen.length) {
+          feedback.className = "quiz-feedback";
+          feedback.textContent = "请至少勾选一个选项后再核对结果。";
+          return;
+        }
+
+        items.forEach(function (lb) {
+          var opt = lb.getAttribute("data-opt");
+          var checked = lb.querySelector("input").checked;
+          lb.classList.remove("is-correct", "is-wrong");
+          if (correctSet.indexOf(opt) !== -1) {
+            lb.classList.add("is-correct");
+          } else if (checked) {
+            lb.classList.add("is-wrong");
+          }
+        });
+
+        var exact = chosen.length === 3 && chosen.every(function (x) { return correctSet.indexOf(x) !== -1; });
+        var partial = chosen.every(function (x) { return correctSet.indexOf(x) !== -1; });
+        if (exact) {
+          feedback.className = "quiz-feedback is-ok";
+          feedback.textContent = "回答完全正确，选 A、B、C。点 P 沿 QN 运动时，DP 与底面所成角最大值为 30°。";
+        } else if (partial) {
+          feedback.className = "quiz-feedback";
+          feedback.textContent = "所选均正确但有漏选，完整答案为 A、B、C，可展开下方解析核对漏选条目。";
+        } else {
+          feedback.className = "quiz-feedback is-err";
+          feedback.textContent = "包含了错误选项 D，完整答案为 A、B、C。可将动点滑块移至端点 Q 观察最大线面角为 30°。";
+        }
+      });
+
+      document.getElementById("btnResetQ2").addEventListener("click", function () {
+        items.forEach(function (lb) {
+          lb.querySelector("input").checked = false;
+          lb.classList.remove("is-correct", "is-wrong");
+        });
+        feedback.className = "quiz-feedback";
+        feedback.textContent = "勾选全部认为正确的选项后点击核对答案。";
+      });
+
+      var toggleAll = document.getElementById("toggleAllSteps");
+      var detailsList = Array.from(document.querySelectorAll("#stepList details"));
+      toggleAll.addEventListener("click", function () {
+        var allOpen = detailsList.every(function (d) { return d.open; });
+        detailsList.forEach(function (d) { d.open = !allOpen; });
+        toggleAll.textContent = allOpen ? "展开全部解析" : "收起全部解析";
+      });
+
+      syncP(0.5);
+    })();
+  </script>
+</body>
+</html>
